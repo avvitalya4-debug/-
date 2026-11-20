@@ -15,7 +15,7 @@
     .note{border:1px solid #30535b;background:#14252d;padding:15px 17px;border-radius:13px;margin:21px 0 28px}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .card{background:#151f2c;border:1px solid #32414d;border-radius:17px;padding:22px 20px}
-    .num{font-size:.87rem;color:#a7bbc4;margin-top:3px}.price{font-size:1.65rem;font-weight:750;letter-spacing:-.025em;color:#95ead6;margin:5px 0 13px}
+    .num{font-size:.87rem;color:#a7bbc4;margin-top:3px}.myth{font-size:.94rem;line-height:1.55;color:#cbd9dc;margin:10px 0 14px;min-height:4.5em}.myth-label{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#87dccc;font-weight:700;margin-top:13px}.price{font-size:1.65rem;font-weight:750;letter-spacing:-.025em;color:#95ead6;margin:5px 0 13px}
     .mode{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #34424d;padding-top:10px;margin-top:10px}
     .mode span{color:#d2e0e5}.mode strong{color:#9cfff0;white-space:nowrap;font-size:1.1rem}
     .status{color:#efceb0}.status.ready{color:#8aeccf}small{color:#afbdc4}footer{margin-top:35px;padding-top:20px;border-top:1px solid #32414d;color:#aebcc4;font-size:.91rem}
@@ -36,7 +36,7 @@
     <p class="intro">Выберите подходящую частоту и формат сопровождения. Цена относится к одному согласованному календарному месяцу с четырьмя тренировочными неделями.</p>
     <div class="note" role="status" aria-live="polite"><div id="status" class="status">Проверяем публикацию цен…</div><small id="edition"></small></div>
     <h2 class="section-heading">Выберите названия тарифов</h2>
-    <p>Герои и героини древнегреческой мифологии — два оформления одних и тех же четырёх уровней. Выбор названий не влияет на цену, число тренировок или формат сопровождения.</p>
+    <p>Вдохновением для названий стали герои, героини и божества древнегреческих мифов. Переключайте «Герои» и «Героини», чтобы узнать об их историях. Выбор имени не влияет на цену, число тренировок или формат сопровождения.</p>
     <div class="selector" role="group" aria-label="Названия тарифов">
       <button id="maleNames" type="button" aria-pressed="true">Герои</button>
       <button id="femaleNames" type="button" aria-pressed="false">Героини</button>
@@ -58,10 +58,18 @@
     'use strict';
     // Идентификаторы не меняются: их использует prices.json и может использовать Android-приложение.
     const levels=[
-      {id:'LEGIONER',male:'Гектор',female:'Аталанта',weekly:2},
-      {id:'SPARTANETS',male:'Персей',female:'Ипполита',weekly:3},
-      {id:'GLADIATOR',male:'Ахиллес',female:'Артемида',weekly:4},
-      {id:'ATLANT',male:'Геракл',female:'Афина',weekly:5}
+      {id:'LEGIONER',male:'Гектор',female:'Аталанта',weekly:2,
+        maleDesc:'Троянский царевич и главный защитник Трои в поэме Гомера «Илиада». Прославился мужеством и стойкостью, сражаясь за свой город и семью.',
+        femaleDesc:'Легендарная охотница и непревзойдённая бегунья. Участвовала в Калидонской охоте и прославилась скоростью, отвагой и независимостью.'},
+      {id:'SPARTANETS',male:'Персей',female:'Ника',weekly:3,
+        maleDesc:'Греческий герой, победивший Медузу Горгону с помощью даров богов. Он также спас царевну Андромеду от морского чудовища.',
+        femaleDesc:'Крылатая богиня победы в древнегреческой мифологии. Олицетворяла успех в состязаниях и сражениях, а на изображениях часто венчала победителей лавровым венком.'},
+      {id:'GLADIATOR',male:'Ахиллес',female:'Артемида',weekly:4,
+        maleDesc:'Один из величайших воинов греческого войска в Троянской войне, центральный герой «Илиады». Прославился исключительной боевой доблестью и поединком с Гектором.',
+        femaleDesc:'Богиня охоты, дикой природы и покровительница животных. Её образ связан с меткостью, ловкостью и независимостью; неизменный атрибут — лук со стрелами.'},
+      {id:'ATLANT',male:'Геракл',female:'Афина',weekly:5,
+        maleDesc:'Легендарный герой, знаменитый невероятной силой и двенадцатью подвигами. Среди его испытаний — победа над Немейским львом и укрощение Кербера.',
+        femaleDesc:'Богиня мудрости, ремёсел и продуманной военной стратегии, покровительница Афин. В мифах помогала героям побеждать не только силой, но и разумом.'}
     ];
     let nameStyle='male', activeData=null, activePrices=null;
     const maleNames=document.getElementById('maleNames'),femaleNames=document.getElementById('femaleNames');
@@ -97,7 +105,7 @@
       cards.replaceChildren();
       for(const level of levels){
         const card=text('article','','card');
-        card.append(text('h2',level[nameStyle]),text('p',level.weekly+' '+(level.weekly===5?'тренировок':'тренировки')+' в неделю · '+level.weekly*4+' за четыре недели','num'));
+        card.append(text('h2',level[nameStyle]),text('span',nameStyle==='male'?'Герой древнегреческих мифов':'Героиня или богиня мифов','myth-label'),text('p',level[nameStyle+'Desc'],'myth'),text('p',level.weekly+' '+(level.weekly===5?'тренировок':'тренировки')+' в неделю · '+level.weekly*4+' за четыре недели','num'));
         card.append(text('p','БЛОК — 4 блока по '+level.weekly+' '+(level.weekly===5?'тренировок':'тренировки'),'num'));
         card.append(text('p','ПУЛЬС — '+level.weekly*4+' отдельных выдач','num'));
         card.append(text('p','Стоимость уточняется перед оформлением заказа.','num'));
@@ -109,7 +117,7 @@
       cards.replaceChildren();
       for(const level of levels){
         const card=text('article','','card');
-        card.append(text('h2',level[nameStyle]),text('p',level.weekly+' '+(level.weekly===5?'тренировок':'тренировки')+' в неделю · '+level.weekly*4+' за четыре недели','num'));
+        card.append(text('h2',level[nameStyle]),text('span',nameStyle==='male'?'Герой древнегреческих мифов':'Героиня или богиня мифов','myth-label'),text('p',level[nameStyle+'Desc'],'myth'),text('p',level.weekly+' '+(level.weekly===5?'тренировок':'тренировки')+' в неделю · '+level.weekly*4+' за четыре недели','num'));
         for(const [mode,label] of [['BLOCK','БЛОК'],['PULSE','ПУЛЬС']]){
           const row=text('div','','mode');row.append(text('span',label),text('strong',format.format(prices.get(level.id+':'+mode))));card.append(row);
         }

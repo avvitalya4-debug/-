@@ -1,9 +1,9 @@
 {
   "published": true,
-  "version": "draft-2026-10-23",
-  "updatedAt": "2026-10-23",
-  "validFrom": "2026-10-23",
-  "validUntil": "2026-11-23",
+  "version": "2026-11-24",
+  "updatedAt": "2026-11-24",
+  "validFrom": "2026-11-24",
+  "validUntil": "2027-02-28",
   "prices": [
     { "tariffId": "LEGIONER", "supportMode": "BLOCK", "priceRub": 1500 },
     { "tariffId": "LEGIONER", "supportMode": "PULSE", "priceRub": 2500 },
